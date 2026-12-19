@@ -30,6 +30,15 @@ function ytId(raw) {
 }
 const ytImg = (id, size) => `https://i.ytimg.com/vi/${id}/${size}.jpg`;
 const isFacebook = raw => { try { return /(^|\.)(facebook\.com|fb\.watch)$/.test(new URL(raw).hostname); } catch { return false; } };
+// Same rules as fbVideo() in app.js: the video's own address, which Facebook's embedded player can read.
+function fbVideo(raw) {
+  try {
+    const u = new URL(raw), parts = u.pathname.split('/').filter(Boolean);
+    if (u.protocol !== 'https:' || u.port || u.username || u.password || !['www.facebook.com', 'facebook.com', 'm.facebook.com', 'web.facebook.com'].includes(u.hostname)) return '';
+    const id = ['watch', 'video.php'].includes(parts[0]) ? u.searchParams.get('v') : parts[0] === 'reel' ? parts[1] : parts[1] === 'videos' ? parts.at(-1) : '';
+    return /^\d{5,20}$/.test(id || '') ? id : '';
+  } catch { return ''; }
+}
 const isAbsolute = raw => /^https:\/\//.test(raw || '');
 
 const T = {
@@ -78,6 +87,7 @@ for (const [i, p] of (data.projects || []).entries()) {
   if (!p.ar || !p.ar.title) problems.push(`${where}: missing ar.title`);
   if (!T.en.categories[p.category]) problems.push(`${where}: unknown category "${p.category}"`);
   if (p.image && !isAbsolute(p.image) && !fs.existsSync(path.join(ROOT, p.image))) problems.push(`${where}: image "${p.image}" not found`);
+  if (isFacebook(p.video) && !fbVideo(p.video)) problems.push(`${where}: "${p.video}" can't be embedded. Open it and use the address it lands on (…/videos/123…, /reel/123…, /watch/?v=123…)`);
 }
 if (problems.length) { console.error('portfolio.js has problems:\n  ' + problems.join('\n  ')); process.exit(1); }
 

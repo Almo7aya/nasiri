@@ -12,23 +12,38 @@ function ytId(raw){
   const id=host==='youtu.be'?parts[0]:normal?(u.pathname==='/watch'?u.searchParams.get('v'):['shorts','embed','live'].includes(parts[0])?parts[1]:''):'';
   return /^[A-Za-z0-9_-]{11}$/.test(id||'')?id:'';}catch{return '';}
 }
+// A Facebook video's own address (…/videos/ID, /reel/ID, /watch/?v=ID). Share links (/share/v/…, fb.watch) only
+// redirect there, and Facebook's player cannot read them, so build.js refuses them.
+function fbVideo(raw){
+  try{const u=new URL(raw), parts=u.pathname.split('/').filter(Boolean);
+  if(u.protocol!=='https:'||u.port||u.username||u.password||!['www.facebook.com','facebook.com','m.facebook.com','web.facebook.com'].includes(u.hostname))return null;
+  const query=['watch','video.php'].includes(parts[0]), id=query?u.searchParams.get('v'):parts[0]==='reel'?parts[1]:parts[1]==='videos'?parts.at(-1):'';
+  return /^\d{5,20}$/.test(id||'')?{id,href:'https://www.facebook.com'+u.pathname+(query?'?v='+id:'')}:null;}catch{return null;}
+}
 // Image paths in portfolio.js are relative to the site root, where portfolio.js lives, not to the current page.
 const siteRoot=document.querySelector('script[src$="portfolio.js"]')?.src||document.baseURI;
 function imageUrl(raw){if(typeof raw!=='string'||!raw)return '';try{const u=new URL(raw,siteRoot);return (u.protocol==='https:'||u.origin===location.origin||u.protocol==='file:'&&location.protocol==='file:')&&!u.username&&!u.password?u.href:'';}catch{return '';}}
 function anchor(label,url,external=false){const a=node('a',external?'text-link':'',label);a.href=url;if(external){a.target='_blank';a.rel='noopener noreferrer';}return a;}
-function player(id,title){
+function embed(src,title,allow,linkLabel,linkUrl,lazy=false){
   const out=node('div','player-wrap'), frame=node('iframe','video-frame');
-  frame.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1';frame.title=title;frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';frame.allowFullscreen=true;
-  out.append(frame,anchor(tr('Open on YouTube','شاهد على يوتيوب'),'https://www.youtube.com/watch?v='+id,true));return out;
+  if(lazy)frame.loading='lazy';
+  frame.src=src;frame.title=title;frame.allow=allow;frame.allowFullscreen=true;
+  out.append(frame,anchor(linkLabel,linkUrl,true));return out;
 }
+const player=(id,title)=>embed('https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1',title,'autoplay; encrypted-media; picture-in-picture; fullscreen',tr('Open on YouTube','شاهد على يوتيوب'),'https://www.youtube.com/watch?v='+id);
+// Facebook's player ignores autoplay, so a click-to-play cover would cost a second click. Show the player itself,
+// loaded only as it nears the screen.
+const fbPlayer=(fb,title)=>embed('https://www.facebook.com/plugins/video.php?href='+encodeURIComponent(fb.href)+'&show_text=false',title,'autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share; fullscreen',tr('Open on Facebook','شاهد على فيسبوك'),fb.href,true);
 const ytImg=(id,size)=>'https://i.ytimg.com/vi/'+id+'/'+size+'.jpg';
 function playIcon(){const s=document.createElementNS('http://www.w3.org/2000/svg','svg'), d=document.createElementNS(s.namespaceURI,'path');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');d.setAttribute('d','M8 5l12 7-12 7z');s.append(d);return s;}
-function playableCover(target,id,title){
-  const b=node('button','button player-cover'), poster=node('img'), label=node('span','play-label',tr('Play ','تشغيل ')+title);
-  b.type='button';poster.alt='';poster.src=ytImg(id,'maxresdefault');poster.addEventListener('error',()=>poster.remove(),{once:true});
-  poster.addEventListener('load',()=>{if(poster.naturalWidth<=120)poster.src=ytImg(id,'hqdefault');},{once:true});
-  label.prepend(playIcon());b.append(poster,label);target.replaceChildren(b);
-  b.addEventListener('click',()=>{target.replaceChildren(player(id,title));target.querySelector('iframe').focus();});
+// A still with a play label; the player itself (and any request to YouTube or Facebook) waits for the click.
+function playableCover(target,title,poster,open){
+  const b=node('button','button player-cover'), label=node('span','play-label',tr('Play ','تشغيل ')+title);
+  b.type='button';
+  if(poster&&poster.src){const img=node('img');img.alt='';img.src=poster.src;img.addEventListener('error',()=>img.remove(),{once:true});
+    if(poster.fallback)img.addEventListener('load',()=>{if(img.naturalWidth<=120)img.src=poster.fallback;},{once:true});b.append(img);}
+  label.prepend(playIcon());b.append(label);target.replaceChildren(b);
+  b.addEventListener('click',()=>{target.replaceChildren(open());target.querySelector('iframe').focus();});
 }
 function cover(p){const v=node('div','thumb'), id=ytId(p.video), custom=imageUrl(p.image), still=()=>v.replaceChildren(node('span','micro',tr('Project still','لقطة من المشروع')));
   if(!custom&&!id){still();return v;}
@@ -80,9 +95,16 @@ if(el('categories')){
   el('contact-note').hidden=any;
 }
 if(el('final-player')){
-  const slug=document.body.dataset.project, p=projectList.find(x=>x.slug===slug), id=p?ytId(p.video):'';
-  if(id){playableCover(el('final-player'),id,tr('final video','الفيديو النهائي'));const link=el('final-placeholder');if(link)link.hidden=true;}
+  const slug=document.body.dataset.project, p=projectList.find(x=>x.slug===slug), id=p?ytId(p.video):'', fb=p&&!id?fbVideo(p.video):null;
+  const box=el('final-player'), title=tr('final video','الفيديو النهائي');
+  if(id)playableCover(box,title,{src:ytImg(id,'maxresdefault'),fallback:ytImg(id,'hqdefault')},()=>player(id,title));
+  else if(fb)box.replaceChildren(fbPlayer(fb,title));
+  if(id||fb){const link=el('final-placeholder');if(link)link.hidden=true;}
+  const still=document.querySelector('.detail-media img'), whenLoaded=fn=>{if(still.complete)fn();else still.addEventListener('load',fn,{once:true});};
   // The page's still is maxresdefault; if this video has none, YouTube sends its grey placeholder, so swap in hqdefault.
-  const still=document.querySelector('.detail-media img');
-  if(still&&id){const check=()=>{if(still.naturalWidth<=120)still.src=ytImg(id,'hqdefault');};if(still.complete)check();else still.addEventListener('load',check,{once:true});}
+  if(still&&id)whenLoaded(()=>{if(still.naturalWidth<=120)still.src=ytImg(id,'hqdefault');});
+  // Facebook's player fills its frame with white wherever the video doesn't reach, so give the frame the video's
+  // shape, read from the still (a full-size frame of the video). A portrait video is kept within the screen height.
+  if(still&&fb)whenLoaded(()=>{const w=still.naturalWidth, h=still.naturalHeight, f=box.querySelector('iframe');if(!w||!h||!f)return;
+    f.style.aspectRatio=w+' / '+h;if(h>w)f.style.maxWidth='calc(85vh * '+w+' / '+h+')';});
 }

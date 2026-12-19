@@ -16,7 +16,7 @@ Everything else in the home pages (hero, about, services) is edited directly in 
 
 ## Adding a project
 
-Add an entry to `projects` in `portfolio.js` with a new `slug`, the English fields and an `ar` block, then run `node build.js`. The list order is the order on the site. YouTube videos get their thumbnail automatically; for other videos (Facebook), add a still under `assets/` and point `image` at it.
+Add an entry to `projects` in `portfolio.js` with a new `slug`, the English fields and an `ar` block, then run `node build.js`. The list order is the order on the site. YouTube videos get their thumbnail automatically; for Facebook videos, add a still under `assets/stills/` and point `image` at it. Both play on the project page. For Facebook, use the video's own address (`…/videos/123…`, `/reel/123…` or `/watch/?v=123…`): share links (`/share/v/…`, `fb.watch`) can't be embedded, so `build.js` refuses them. Open the share link and copy the address it lands on.
 
 ## Fonts
 

@@ -6,9 +6,11 @@
 //   slug      lowercase-words-with-hyphens; becomes projects/<slug>.html
 //   title, brand, company, role, year
 //   category  commercials | music | brand | field
-//   video     YouTube or Facebook link
+//   video     YouTube link, or a Facebook video's own address (…/videos/123…, /reel/123…, /watch/?v=123…);
+//             Facebook share links (/share/v/…, fb.watch) can't be embedded: open one and copy where it lands
 //   image     optional still, relative to the site root (e.g. "assets/stills/nass-video.jpg") or an https URL;
-//             needed for videos that are not on YouTube
+//             needed for videos that are not on YouTube. For a Facebook video, use a frame of the video at its
+//             full size: the still's shape becomes the player's shape
 //   story     optional write-up shown on the project page; line breaks are kept
 //   ar        the Arabic title, brand, company, role and story
 window.PORTFOLIO = {
@@ -77,7 +79,7 @@ window.PORTFOLIO = {
       "role": "Producer",
       "year": "2026",
       "category": "commercials",
-      "video": "https://www.facebook.com/share/v/1Eof3GxXS6/",
+      "video": "https://www.facebook.com/reel/2060664811454671/",
       "image": "assets/stills/energy-and-health.jpg",
       "ar": {
         "title": "طاقة وصحة لكل الناس",
