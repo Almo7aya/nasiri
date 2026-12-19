@@ -35,7 +35,7 @@ window.PORTFOLIO = {
       "ar": {
         "title": "رمضان 2024 يمن موبايل",
         "brand": "يمن موبايل",
-        "company": "Fuse media",
+        "company": "Fuse Media",
         "role": "مدير إنتاج"
       }
     },
@@ -45,7 +45,7 @@ window.PORTFOLIO = {
       "brand": "Yemen Mobile",
       "company": "Pixo",
       "role": "Production Manager",
-      "year": "",
+      "year": "2024",
       "category": "commercials",
       "video": "https://youtu.be/axgc0QciXuw",
       "ar": {
@@ -131,7 +131,7 @@ window.PORTFOLIO = {
       "ar": {
         "title": "عيش سريع وانسى التقطيع... مع فورجي من سبأفون",
         "brand": "سبأفون",
-        "company": "Pure media",
+        "company": "Pure Media",
         "role": "منتج تنفيذي ميداني"
       }
     },
@@ -147,7 +147,7 @@ window.PORTFOLIO = {
       "ar": {
         "title": "إعلان باقات واحد",
         "brand": "سبأفون",
-        "company": "Pure media",
+        "company": "Pure Media",
         "role": "منتج تنفيذي ميداني"
       }
     },
@@ -179,7 +179,7 @@ window.PORTFOLIO = {
       "ar": {
         "title": "من الصبح للمغيب حليب بقري افضل رفيق",
         "brand": "Albakary Brand",
-        "company": "Dot notion",
+        "company": "Dot Notion",
         "role": "مساعد مخرج"
       }
     },
@@ -195,7 +195,7 @@ window.PORTFOLIO = {
       "ar": {
         "title": "صابون LEGA ملك النظافة والتوفير",
         "brand": "ليجا - LEGA",
-        "company": "Dot notion",
+        "company": "Dot Notion",
         "role": "منتج تنفيذي ميداني"
       }
     },
@@ -273,7 +273,7 @@ window.PORTFOLIO = {
       "category": "commercials",
       "video": "https://youtu.be/YKyzPE4LolU",
       "ar": {
-        "title": "لتصوم جوارجنا",
+        "title": "لتصوم جوارحنا",
         "brand": "TELYEMEN",
         "company": "ميديا ماكس",
         "role": "مدير إنتاج"

@@ -19,16 +19,32 @@ function player(id,title){
   frame.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1';frame.title=title;frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';frame.allowFullscreen=true;
   out.append(frame,anchor(tr('Open on YouTube','شاهد على يوتيوب'),'https://www.youtube.com/watch?v='+id,true));return out;
 }
-function playableCover(target,id,title){const b=node('button','button player-cover',tr('Play ','تشغيل ')+title);b.type='button';target.replaceChildren(b);b.addEventListener('click',()=>{target.replaceChildren(player(id,title));target.querySelector('iframe').focus();});}
-function cover(p){const v=node('div','thumb');const id=ytId(p.video), url=imageUrl(p.image)||(id?'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg':'');
-  if(!url){v.append(node('span','micro',tr('Project still','لقطة من المشروع')));return v;}
-  const i=node('img');i.src=url;i.loading='lazy';i.alt='';i.addEventListener('error',()=>{i.remove();v.append(node('span','micro',tr('Project still','لقطة من المشروع')));},{once:true});v.append(i);return v;
+const ytImg=(id,size)=>'https://i.ytimg.com/vi/'+id+'/'+size+'.jpg';
+function playIcon(){const s=document.createElementNS('http://www.w3.org/2000/svg','svg'), d=document.createElementNS(s.namespaceURI,'path');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');d.setAttribute('d','M8 5l12 7-12 7z');s.append(d);return s;}
+function playableCover(target,id,title){
+  const b=node('button','button player-cover'), poster=node('img'), label=node('span','play-label',tr('Play ','تشغيل ')+title);
+  b.type='button';poster.alt='';poster.src=ytImg(id,'maxresdefault');poster.addEventListener('error',()=>poster.remove(),{once:true});
+  poster.addEventListener('load',()=>{if(poster.naturalWidth<=120)poster.src=ytImg(id,'hqdefault');},{once:true});
+  label.prepend(playIcon());b.append(poster,label);target.replaceChildren(b);
+  b.addEventListener('click',()=>{target.replaceChildren(player(id,title));target.querySelector('iframe').focus();});
 }
+function cover(p){const v=node('div','thumb'), id=ytId(p.video), custom=imageUrl(p.image), still=()=>v.replaceChildren(node('span','micro',tr('Project still','لقطة من المشروع')));
+  if(!custom&&!id){still();return v;}
+  // Card width times pixel density picks the smallest YouTube size that stays sharp; hqdefault, which every video has, is the last resort.
+  const cardWidth=innerWidth<=660?innerWidth:Math.min(innerWidth-88,1240)/2;
+  const queue=custom?[custom]:[...(cardWidth*(devicePixelRatio||1)>640?['maxresdefault']:[]),'sddefault','hqdefault'].map(s=>ytImg(id,s));
+  const i=node('img'), next=()=>{const src=queue.shift();if(src)i.src=src;else still();};
+  i.loading='lazy';i.alt='';
+  // YouTube answers a missing size with a 120x90 grey placeholder instead of an error.
+  i.addEventListener('error',next);i.addEventListener('load',()=>{if(!custom&&i.naturalWidth<=120)next();});
+  next();v.append(i);return v;
+}
+const arCount=n=>({zero:'لا توجد مشاريع',one:'مشروع واحد',two:'مشروعان',few:n+' مشاريع',many:n+' مشروعًا'})[new Intl.PluralRules('ar').select(n)]||n+' مشروع';
 const relProject='./projects/';
 if(el('categories')){
   const tabs=el('categories'), grid=el('works'), total=el('workcount');
   function draw(key){const show=key==='all'?projectList:projectList.filter(p=>p.category===key);
-    grid.replaceChildren();if(!matchMedia('(prefers-reduced-motion: reduce)').matches && typeof grid.animate==='function')grid.animate([{opacity:.7,transform:'translateY(4px)'},{opacity:1,transform:'translateY(0)'}],{duration:180,easing:'ease-out'});if(total)total.textContent=ar?new Intl.NumberFormat('ar').format(show.length)+' | العدد':show.length+' '+(show.length===1?'project':'projects');
+    grid.replaceChildren();if(!matchMedia('(prefers-reduced-motion: reduce)').matches && typeof grid.animate==='function')grid.animate([{opacity:.7,transform:'translateY(4px)'},{opacity:1,transform:'translateY(0)'}],{duration:180,easing:'ease-out'});if(total)total.textContent=ar?arCount(show.length):show.length+' '+(show.length===1?'project':'projects');
     if(!show.length){grid.append(node('p','micro',tr('No projects in this category yet.','لا توجد مشاريع في هذا التصنيف بعد.')));return;}
     for(const base of show){ const p=ar?{...base,...(base.ar||{}),slug:base.slug,category:base.category}:base;
       const a=anchor('',relProject+p.slug+'.html'), card=node('article','work-card'), inner=node('div','summary');
@@ -59,9 +75,12 @@ if(el('categories')){
     const li=node('li'); if(url){li.append(anchor(label,url,key!=='email'));any=true;}else continue;
     ls.append(li);
   }
-  if(any)el('contact-note').hidden=true;
+  el('contact-note').hidden=any;
 }
 if(el('final-player')){
   const slug=document.body.dataset.project, p=projectList.find(x=>x.slug===slug), id=p?ytId(p.video):'';
-  if(id)playableCover(el('final-player'),id,tr('final video','الفيديو النهائي'));
+  if(id){playableCover(el('final-player'),id,tr('final video','الفيديو النهائي'));const link=el('final-placeholder');if(link)link.hidden=true;}
+  // The page's still is maxresdefault; if this video has none, YouTube sends its grey placeholder, so swap in hqdefault.
+  const still=document.querySelector('.detail-media img');
+  if(still&&id){const check=()=>{if(still.naturalWidth<=120)still.src=ytImg(id,'hqdefault');};if(still.complete)check();else still.addEventListener('load',check,{once:true});}
 }
