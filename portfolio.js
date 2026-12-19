@@ -70,6 +70,23 @@ window.PORTFOLIO = {
       }
     },
     {
+      "slug": "energy-and-health",
+      "title": "Energy and Health for Everyone",
+      "brand": "Al Jaadi Trading",
+      "company": "Rawaa Media",
+      "role": "Producer",
+      "year": "2026",
+      "category": "commercials",
+      "video": "https://www.facebook.com/share/v/1Eof3GxXS6/",
+      "image": "assets/stills/energy-and-health.jpg",
+      "ar": {
+        "title": "طاقة وصحة لكل الناس",
+        "brand": "الجعدي للتجارة",
+        "company": "روائع ميديا",
+        "role": "منتج"
+      }
+    },
+    {
       "slug": "kamaria-ghee",
       "title": "Kamaria Ghee",
       "brand": "Kamaria",
@@ -182,6 +199,23 @@ window.PORTFOLIO = {
       }
     },
     {
+      "slug": "nass-video",
+      "title": "Nass Video",
+      "brand": "Nass",
+      "company": "Al Bakt",
+      "role": "Assistant Director",
+      "year": "2024",
+      "category": "commercials",
+      "video": "https://www.facebook.com/nassye.co/videos/531473596723681/",
+      "image": "assets/stills/nass-video.jpg",
+      "ar": {
+        "title": "فيديو ناس",
+        "brand": "ناس",
+        "company": "الباكت",
+        "role": "مساعد مخرج"
+      }
+    },
+    {
       "slug": "hello-eid",
       "title": "Hello, Eid!",
       "brand": "Yemen Mobile",
@@ -275,38 +309,6 @@ window.PORTFOLIO = {
         "brand": "TELYEMEN",
         "company": "ميديا ماكس",
         "role": "مدير إنتاج"
-      }
-    },
-    {
-      "slug": "energy-and-health",
-      "title": "Energy and Health for Everyone",
-      "brand": "Al Jaadi Trading",
-      "company": "Rawaa Media",
-      "role": "Producer",
-      "year": "2026",
-      "category": "commercials",
-      "video": "https://www.facebook.com/share/v/1Eof3GxXS6/",
-      "ar": {
-        "title": "طاقة وصحة لكل الناس",
-        "brand": "الجعدي للتجارة",
-        "company": "روائع ميديا",
-        "role": "منتج"
-      }
-    },
-    {
-      "slug": "nass-video",
-      "title": "Nass Video",
-      "brand": "Nass",
-      "company": "Al Bakt",
-      "role": "Assistant Director",
-      "year": "2024",
-      "category": "commercials",
-      "video": "https://www.facebook.com/nassye.co/videos/531473596723681/",
-      "ar": {
-        "title": "فيديو ناس",
-        "brand": "ناس",
-        "company": "الباكت",
-        "role": "مساعد مخرج"
       }
     }
   ]
