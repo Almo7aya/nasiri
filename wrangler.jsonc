@@ -1,0 +1,8 @@
+// Cloudflare deploy config: this folder is served as a static site (a Worker with static assets, no code).
+// Cloudflare builds and deploys every push to master. Pages are served without ".html" (projects/<slug>),
+// and the ".html" form redirects there.
+{
+  "name": "nasiri",
+  "compatibility_date": "2026-06-01",
+  "assets": { "directory": "." }
+}

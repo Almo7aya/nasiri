@@ -64,7 +64,7 @@ if(el('categories')){
     grid.replaceChildren();if(!matchMedia('(prefers-reduced-motion: reduce)').matches && typeof grid.animate==='function')grid.animate([{opacity:.7,transform:'translateY(4px)'},{opacity:1,transform:'translateY(0)'}],{duration:180,easing:'ease-out'});if(total)total.textContent=ar?arCount(show.length):show.length+' '+(show.length===1?'project':'projects');
     if(!show.length){grid.append(node('p','micro',tr('No projects in this category yet.','لا توجد مشاريع في هذا التصنيف بعد.')));return;}
     for(const base of show){ const p=ar?{...base,...(base.ar||{}),slug:base.slug,category:base.category}:base;
-      const a=anchor('',relProject+p.slug+'.html'), card=node('article','work-card'), inner=node('div','summary');
+      const a=anchor('',relProject+p.slug), card=node('article','work-card'), inner=node('div','summary');
       inner.append(node('p','kicker',categories[p.category]),node('h3','',p.title));
       if(p.brand)inner.append(node('p','',p.brand));
       if(p.role)inner.append(node('p','',p.role));

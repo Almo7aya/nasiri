@@ -44,10 +44,10 @@ const isAbsolute = raw => /^https:\/\//.test(raw || '');
 const T = {
   en: {
     htmlOpen: '<html lang="en">', siteName: 'Ahmed Alnasiri', locale: 'en_US', otherLocale: 'ar_AR',
-    root: '../', home: '../index.html', skip: 'Skip to content',
+    root: '../', home: '../', skip: 'Skip to content',
     wordmark: 'AHMED <span>ALNASIRI</span>', navLabel: 'Primary navigation',
     nav: [['work', 'Work'], ['about', 'About'], ['services', 'Services'], ['contact', 'Contact']],
-    language: slug => `<a class="language" href="../ar/projects/${slug}.html" hreflang="ar" lang="ar" dir="rtl">العربية</a>`,
+    language: slug => `<a class="language" href="../ar/projects/${slug}" hreflang="ar" lang="ar" dir="rtl">العربية</a>`,
     back: 'Back to selected work', creditsLabel: 'Project credits',
     rows: { brand: 'Client / Brand', company: 'Production Company', role: 'My Role', year: 'Year', category: 'Category' },
     still: 'PROJECT STILL', storyHeading: 'About the production', finalHeading: 'Final video or campaign',
@@ -60,10 +60,10 @@ const T = {
   },
   ar: {
     htmlOpen: '<html lang="ar" dir="rtl">', siteName: 'أحمد النصيري', locale: 'ar_AR', otherLocale: 'en_US',
-    root: '../../', home: '../../ar/index.html', skip: 'تجاوز إلى المحتوى',
+    root: '../../', home: '../', skip: 'تجاوز إلى المحتوى',
     wordmark: 'أحمد <span>النصيري</span>', navLabel: 'التنقل الرئيسي',
     nav: [['work', 'الأعمال'], ['about', 'نبذة'], ['services', 'الخدمات'], ['contact', 'التواصل']],
-    language: slug => `<a class="language" href="../../projects/${slug}.html" hreflang="en" lang="en" dir="ltr">English</a>`,
+    language: slug => `<a class="language" href="../../projects/${slug}" hreflang="en" lang="en" dir="ltr">English</a>`,
     back: 'العودة إلى الأعمال المختارة', creditsLabel: 'بيانات المشروع',
     rows: { brand: 'العميل أو العلامة التجارية', company: 'شركة الإنتاج', role: 'دوري في المشروع', year: 'سنة التنفيذ', category: 'التصنيف' },
     still: 'لقطة من المشروع', storyHeading: 'عن الإنتاج', finalHeading: 'الفيديو النهائي أو الحملة',
@@ -100,7 +100,8 @@ const assetAbsolute = raw => (isAbsolute(raw) ? raw : `${SITE}/${raw}`);
 
 function projectPage(p, lang) {
   const t = T[lang], v = view(p, lang), id = ytId(p.video);
-  const enUrl = `${SITE}/projects/${p.slug}.html`, arUrl = `${SITE}/ar/projects/${p.slug}.html`, url = lang === 'ar' ? arUrl : enUrl;
+  // Links omit ".html": the host serves projects/<slug>.html at projects/<slug> and redirects the .html form there.
+  const enUrl = `${SITE}/projects/${p.slug}`, arUrl = `${SITE}/ar/projects/${p.slug}`, url = lang === 'ar' ? arUrl : enUrl;
   const title = `${v.title} | ${t.siteName}`, description = t.describe(v), category = t.categories[p.category];
   const og = p.image ? { src: assetAbsolute(p.image) } : id ? { src: ytImg(id, 'maxresdefault'), w: 1280, h: 720 } : { src: `${SITE}/assets/og-image.jpg`, w: 1200, h: 630 };
   const head = [
@@ -138,7 +139,7 @@ function card(p, lang) {
   const img = p.image ? `<img src="${esc(assetHref(p.image, root))}" alt="" loading="lazy">`
     : id ? `<img src="${ytImg(id, 'hqdefault')}" srcset="${ytImg(id, 'sddefault')} 640w, ${ytImg(id, 'maxresdefault')} 1280w" sizes="(max-width:660px) 100vw, 50vw" alt="" loading="lazy">`
     : `<span class="micro">${lang === 'ar' ? 'لقطة من المشروع' : 'Project still'}</span>`;
-  return `<article class="work-card"><a href="./projects/${p.slug}.html"><div class="thumb">${img}</div><div class="summary"><p class="kicker">${esc(t.categories[p.category])}</p><h3>${esc(v.title)}</h3>`
+  return `<article class="work-card"><a href="./projects/${p.slug}"><div class="thumb">${img}</div><div class="summary"><p class="kicker">${esc(t.categories[p.category])}</p><h3>${esc(v.title)}</h3>`
     + `${v.brand ? `<p>${esc(v.brand)}</p>` : ''}${v.role ? `<p>${esc(v.role)}</p>` : ''}</div></a></article>`;
 }
 

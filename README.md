@@ -1,6 +1,10 @@
 # nasiri.online
 
-Portfolio site of Ahmed Alnasiri, advertising producer, in English and Arabic. A static site served by GitHub Pages from the `master` branch; pushing to `master` publishes it.
+Portfolio site of Ahmed Alnasiri, advertising producer, in English and Arabic. A static site hosted on Cloudflare, configured in `wrangler.jsonc` as a Worker with static assets and no code. Cloudflare builds and publishes every push to `master`.
+
+Pages are served without `.html`: `projects/<slug>.html` is at `/projects/<slug>`, and the `.html` address redirects there. Repository files that aren't part of the site (`build.js`, this README and so on) are listed in `.assetsignore` and are not served.
+
+To preview locally exactly as it will be served, run `npx wrangler dev` and open http://localhost:8787.
 
 ## Editing content
 
