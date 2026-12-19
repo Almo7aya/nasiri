@@ -1,0 +1,299 @@
+window.PORTFOLIO = {
+  "showreel": "",
+  "contact": {
+    "email": "",
+    "instagram": "https://www.instagram.com/ahmed.alnasiri/",
+    "linkedin": "",
+    "whatsapp": ""
+  },
+  "projects": [
+    {
+      "slug": "hello-eid",
+      "title": "Hello, Eid!",
+      "brand": "Yemen Mobile",
+      "company": "Meem Graphics",
+      "role": "Production Manager",
+      "year": "2023",
+      "category": "commercials",
+      "video": "https://youtu.be/8jNc3Mw6pdY",
+      "ar": {
+        "title": "ألو ألو يا عيد",
+        "brand": "يمن موبايل",
+        "company": "ميم جيرافيكس",
+        "role": "مدير إنتاج"
+      }
+    },
+    {
+      "slug": "ramadan-yemen-mobile",
+      "title": "Ramadan 2024",
+      "brand": "Yemen Mobile",
+      "company": "Fuse Media",
+      "role": "Production Manager",
+      "year": "2024",
+      "category": "commercials",
+      "video": "https://youtu.be/e0XkE_5eXVc",
+      "ar": {
+        "title": "رمضان 2024 يمن موبايل",
+        "brand": "يمن موبايل",
+        "company": "Fuse media",
+        "role": "مدير إنتاج"
+      }
+    },
+    {
+      "slug": "eid-al-adha-yemen-mobile",
+      "title": "Eid Al-Adha Campaign",
+      "brand": "Yemen Mobile",
+      "company": "Pixo",
+      "role": "Production Manager",
+      "year": "",
+      "category": "commercials",
+      "video": "https://youtu.be/axgc0QciXuw",
+      "ar": {
+        "title": "إعلان عيد الأضحى",
+        "brand": "يمن موبايل",
+        "company": "Pixo",
+        "role": "مدير إنتاج"
+      }
+    },
+    {
+      "slug": "no-queues",
+      "title": "No Trips, No Queues",
+      "brand": "Tadhamon Bank",
+      "company": "Lamasat Advertising",
+      "role": "Production Manager & Assistant Director",
+      "year": "2024",
+      "category": "commercials",
+      "video": "https://youtu.be/2dDbP2n1rm8",
+      "ar": {
+        "title": "من غير مشاوير ولا تنتظر في طوابير",
+        "brand": "بنك التضامن",
+        "company": "Lamasat Advertising",
+        "role": "مدير إنتاج ومساعد مخرج"
+      }
+    },
+    {
+      "slug": "above-circumstances",
+      "title": "Rise Above the Odds",
+      "brand": "Tadhamon Bank",
+      "company": "Lamasat Advertising",
+      "role": "Line Producer",
+      "year": "2022",
+      "category": "commercials",
+      "video": "https://youtu.be/qmbpxzKOMKg",
+      "ar": {
+        "title": "انت فوق الظروف",
+        "brand": "بنك التضامن",
+        "company": "Lamasat Advertising",
+        "role": "منتج تنفيذي ميداني"
+      }
+    },
+    {
+      "slug": "hajara",
+      "title": "Hajara wa Ya Bajra",
+      "brand": "Yemen Kuwait Bank and Yemen Kuwait Islamic Bank",
+      "company": "Lamasat Advertising",
+      "role": "Line Producer",
+      "year": "2023",
+      "category": "commercials",
+      "video": "https://youtu.be/Ctgyo48xDFo",
+      "ar": {
+        "title": "حجرة ويابجره",
+        "brand": "بنك اليمن والكويت وبنك اليمن والكويت الإسلامي",
+        "company": "Lamasat Advertising",
+        "role": "منتج تنفيذي ميداني"
+      }
+    },
+    {
+      "slug": "today-is-eid",
+      "title": "Today Is Eid",
+      "brand": "Al Kuraimi Islamic Microfinance Bank",
+      "company": "",
+      "role": "Line Producer",
+      "year": "2023",
+      "category": "commercials",
+      "video": "https://youtu.be/HbeE_rafbOw",
+      "ar": {
+        "title": "اليوم عيد",
+        "brand": "بنك الكريمي للتمويل الأصغر الإسلامي",
+        "company": "",
+        "role": "منتج تنفيذي ميداني"
+      }
+    },
+    {
+      "slug": "sabafon-4g",
+      "title": "Life Moves Faster with Sabafon 4G",
+      "brand": "Sabafon",
+      "company": "Pure Media",
+      "role": "Line Producer",
+      "year": "2024",
+      "category": "commercials",
+      "video": "https://youtu.be/4IkUZ4CufLQ",
+      "ar": {
+        "title": "عيش سريع وانسى التقطيع... مع فورجي من سبأفون",
+        "brand": "سبأفون",
+        "company": "Pure media",
+        "role": "منتج تنفيذي ميداني"
+      }
+    },
+    {
+      "slug": "wahed-plans",
+      "title": "Wahed Plans Campaign",
+      "brand": "Sabafon",
+      "company": "Pure Media",
+      "role": "Line Producer",
+      "year": "2023",
+      "category": "commercials",
+      "video": "https://youtu.be/Fxg_aevaPwg",
+      "ar": {
+        "title": "إعلان باقات واحد",
+        "brand": "سبأفون",
+        "company": "Pure media",
+        "role": "منتج تنفيذي ميداني"
+      }
+    },
+    {
+      "slug": "kamaria-ghee",
+      "title": "Kamaria Ghee",
+      "brand": "Kamaria",
+      "company": "Shibrain",
+      "role": "Production Manager",
+      "year": "2025",
+      "category": "commercials",
+      "video": "https://youtu.be/VchkmIm5Q2Y",
+      "ar": {
+        "title": "سمن القمرية",
+        "brand": "القمرية Kamaria",
+        "company": "شبرين",
+        "role": "مدير إنتاج"
+      }
+    },
+    {
+      "slug": "albakary-milk",
+      "title": "Albakary Milk: From Dawn to Dusk",
+      "brand": "Albakary Brand",
+      "company": "Dot Notion",
+      "role": "Assistant Director",
+      "year": "2025",
+      "category": "commercials",
+      "video": "https://youtu.be/6VSgU-qgGBk",
+      "ar": {
+        "title": "من الصبح للمغيب حليب بقري افضل رفيق",
+        "brand": "Albakary Brand",
+        "company": "Dot notion",
+        "role": "مساعد مخرج"
+      }
+    },
+    {
+      "slug": "lega-soap",
+      "title": "LEGA Soap: Cleanliness and Savings",
+      "brand": "LEGA",
+      "company": "Dot Notion",
+      "role": "Line Producer",
+      "year": "2024",
+      "category": "commercials",
+      "video": "https://youtu.be/wvDQP94o2QY",
+      "ar": {
+        "title": "صابون LEGA ملك النظافة والتوفير",
+        "brand": "ليجا - LEGA",
+        "company": "Dot notion",
+        "role": "منتج تنفيذي ميداني"
+      }
+    },
+    {
+      "slug": "nass-video",
+      "title": "Nass Video",
+      "brand": "Nass",
+      "company": "Al Bakt",
+      "role": "Assistant Director",
+      "year": "2024",
+      "category": "commercials",
+      "video": "https://www.facebook.com/nassye.co/videos/531473596723681/",
+      "ar": {
+        "title": "فيديو ناس",
+        "brand": "ناس",
+        "company": "الباكت",
+        "role": "مساعد مخرج"
+      }
+    },
+    {
+      "slug": "hiya-wa-hiya",
+      "title": "Hiya wa Hiya",
+      "brand": "Flousak Wallet",
+      "company": "",
+      "role": "Production Manager",
+      "year": "2026",
+      "category": "commercials",
+      "video": "https://youtu.be/lMW9XSe0LfU",
+      "ar": {
+        "title": "هي وهي",
+        "brand": "محفظة فلوسك",
+        "company": "",
+        "role": "مدير إنتاج"
+      }
+    },
+    {
+      "slug": "eid-and-eidiya",
+      "title": "Eid & Eidiya",
+      "brand": "Al Nasr Solar",
+      "company": "Kaf Media",
+      "role": "Production Manager",
+      "year": "2026",
+      "category": "commercials",
+      "video": "https://youtu.be/FbJQlKXFDU0",
+      "ar": {
+        "title": "عيد وعيديه",
+        "brand": "النصر سولار لحلول الطاقة",
+        "company": "كاف ميديا",
+        "role": "مدير إنتاج"
+      }
+    },
+    {
+      "slug": "habbeit-nass",
+      "title": "Habbeit Nass",
+      "brand": "",
+      "company": "",
+      "role": "Visual Producer",
+      "year": "2026",
+      "category": "music",
+      "video": "https://youtu.be/BherImp9iNs",
+      "ar": {
+        "title": "حبيت ناس",
+        "brand": "",
+        "company": "",
+        "role": "منتج بصري"
+      }
+    },
+    {
+      "slug": "fasting-with-purpose",
+      "title": "Fasting with Purpose",
+      "brand": "TeleYemen",
+      "company": "Media Max",
+      "role": "Production Manager",
+      "year": "2022",
+      "category": "commercials",
+      "video": "https://youtu.be/YKyzPE4LolU",
+      "ar": {
+        "title": "لتصوم جوارجنا",
+        "brand": "TELYEMEN",
+        "company": "ميديا ماكس",
+        "role": "مدير إنتاج"
+      }
+    },
+    {
+      "slug": "energy-and-health",
+      "title": "Energy and Health for Everyone",
+      "brand": "Al Jaadi Trading",
+      "company": "Rawaa Media",
+      "role": "Producer",
+      "year": "2026",
+      "category": "commercials",
+      "video": "https://www.facebook.com/share/v/1Eof3GxXS6/",
+      "ar": {
+        "title": "طاقة وصحة لكل الناس",
+        "brand": "الجعدي للتجارة",
+        "company": "روائع ميديا",
+        "role": "منتج"
+      }
+    }
+  ]
+};
