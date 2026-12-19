@@ -5,6 +5,7 @@
 // projects: shown in this order. Each project has:
 //   slug      lowercase-words-with-hyphens; becomes projects/<slug>.html
 //   title, brand, company, role, year
+//             (for a music video, brand is the artist and is labelled "Artist")
 //   category  commercials | music | brand | field
 //   video     YouTube link, or a Facebook video's own address (…/videos/123…, /reel/123…, /watch/?v=123…);
 //             Facebook share links (/share/v/…, fb.watch) can't be embedded: open one and copy where it lands
@@ -17,7 +18,7 @@ window.PORTFOLIO = {
   "showreel": "",
   "contact": {
     "whatsapp": "https://wa.me/967774600592",
-    "email": "",
+    "email": "Ahmed.a.alnasiri@gmail.com",
     "instagram": "https://www.instagram.com/ahmed.alnasiri/",
     "facebook": "https://www.facebook.com/ahmed.alnasiri.384146",
     "linkedin": ""
@@ -58,16 +59,16 @@ window.PORTFOLIO = {
     {
       "slug": "habbeit-nass",
       "title": "Habbeit Nass",
-      "brand": "",
-      "company": "",
+      "brand": "Saleh Al-Bakri",
+      "company": "Self-produced",
       "role": "Visual Producer",
       "year": "2026",
       "category": "music",
       "video": "https://youtu.be/BherImp9iNs",
       "ar": {
         "title": "حبيت ناس",
-        "brand": "",
-        "company": "",
+        "brand": "صالح البكري",
+        "company": "إنتاج شخصي",
         "role": "منتج بصري"
       }
     },
@@ -202,7 +203,7 @@ window.PORTFOLIO = {
     },
     {
       "slug": "nass-video",
-      "title": "Nass Video",
+      "title": "Nass",
       "brand": "Nass",
       "company": "Al Bakt",
       "role": "Assistant Director",
@@ -211,7 +212,7 @@ window.PORTFOLIO = {
       "video": "https://www.facebook.com/nassye.co/videos/531473596723681/",
       "image": "assets/stills/nass-video.jpg",
       "ar": {
-        "title": "فيديو ناس",
+        "title": "ناس",
         "brand": "ناس",
         "company": "الباكت",
         "role": "مساعد مخرج"

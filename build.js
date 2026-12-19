@@ -49,12 +49,12 @@ const T = {
     nav: [['work', 'Work'], ['about', 'About'], ['services', 'Services'], ['contact', 'Contact']],
     language: slug => `<a class="language" href="../ar/projects/${slug}" hreflang="ar" lang="ar" dir="rtl">العربية</a>`,
     back: 'Back to selected work', creditsLabel: 'Project credits',
-    rows: { brand: 'Client / Brand', company: 'Production Company', role: 'My Role', year: 'Year', category: 'Category' },
+    rows: { brand: 'Client / Brand', artist: 'Artist', company: 'Production Company', role: 'My Role', year: 'Year', category: 'Category' },
     still: 'PROJECT STILL', storyHeading: 'About the production', finalHeading: 'Final video or campaign',
     watchYouTube: 'Watch the final video on YouTube', watchFacebook: 'Watch the video on Facebook', watchOther: 'Watch the video',
     footer: '<span>AHMED ALNASIRI</span><span>Yemen <span class="slash">/</span> Portfolio</span>',
     preloadFont: true,
-    describe: v => `${v.title}${v.brand ? ` for ${v.brand}` : ''}${v.year ? ` (${v.year})` : ''}. Ahmed Alnasiri, ${v.role}.`,
+    describe: v => `${v.title}${v.brand ? `${v.category === 'music' ? ' by ' : ' for '}${v.brand}` : ''}${v.year ? ` (${v.year})` : ''}. Ahmed Alnasiri, ${v.role}.`,
     categories: { commercials: 'Commercials & Advertising Campaigns', music: 'Music Videos', brand: 'Brand Films', field: 'Events & Field Productions' },
     contact: { whatsapp: 'WhatsApp', email: 'Email', instagram: 'Instagram', facebook: 'Facebook', linkedin: 'LinkedIn' },
   },
@@ -65,12 +65,12 @@ const T = {
     nav: [['work', 'الأعمال'], ['about', 'نبذة'], ['services', 'الخدمات'], ['contact', 'التواصل']],
     language: slug => `<a class="language" href="../../projects/${slug}" hreflang="en" lang="en" dir="ltr">English</a>`,
     back: 'العودة إلى الأعمال المختارة', creditsLabel: 'بيانات المشروع',
-    rows: { brand: 'العميل أو العلامة التجارية', company: 'شركة الإنتاج', role: 'دوري في المشروع', year: 'سنة التنفيذ', category: 'التصنيف' },
+    rows: { brand: 'العميل أو العلامة التجارية', artist: 'الفنان', company: 'شركة الإنتاج', role: 'دوري في المشروع', year: 'سنة التنفيذ', category: 'التصنيف' },
     still: 'لقطة من المشروع', storyHeading: 'عن الإنتاج', finalHeading: 'الفيديو النهائي أو الحملة',
     watchYouTube: 'شاهد الفيديو النهائي على يوتيوب', watchFacebook: 'شاهد الفيديو على فيسبوك', watchOther: 'شاهد الفيديو',
     footer: '<span>أحمد النصيري</span><span>اليمن <span class="slash">/</span> معرض الأعمال</span>',
     preloadFont: false,
-    describe: v => `${v.title}${v.brand ? ` لصالح ${v.brand}` : ''}${v.year ? ` (${v.year})` : ''}. أحمد النصيري، ${v.role}.`,
+    describe: v => `${v.title}${v.brand ? `${v.category === 'music' ? ' للفنان ' : ' لصالح '}${v.brand}` : ''}${v.year ? ` (${v.year})` : ''}. أحمد النصيري، ${v.role}.`,
     categories: { commercials: 'الإعلانات والحملات الإعلانية', music: 'الفيديوهات الموسيقية', brand: 'أفلام العلامات التجارية', field: 'الفعاليات والإنتاج الميداني' },
     contact: { whatsapp: 'واتساب', email: 'البريد الإلكتروني', instagram: 'إنستغرام', facebook: 'فيسبوك', linkedin: 'لينكدإن' },
   },
@@ -119,7 +119,9 @@ function projectPage(p, lang) {
   const media = p.image ? `<img src="${esc(assetHref(p.image, t.root))}" alt="">`
     : id ? `<img src="${ytImg(id, 'maxresdefault')}" alt="">`
     : `<div class="sample-image"><span>${t.still}</span></div>`;
-  const rows = ['brand', 'company', 'role', 'year'].filter(k => v[k]).map(k => `<div><dt>${t.rows[k]}</dt><dd>${esc(v[k])}</dd></div>`).join('')
+  // A music video's "brand" is its artist.
+  const label = k => (k === 'brand' && p.category === 'music' ? t.rows.artist : t.rows[k]);
+  const rows = ['brand', 'company', 'role', 'year'].filter(k => v[k]).map(k => `<div><dt>${label(k)}</dt><dd>${esc(v[k])}</dd></div>`).join('')
     + `<div><dt>${t.rows.category}</dt><dd>${esc(category)}</dd></div>`;
   // Write-ups keep their line breaks (.detail-story p uses white-space: pre-line).
   const story = v.story ? `<section><h2>${t.storyHeading}</h2><p>${esc(String(v.story).trim())}</p></section>` : '';
