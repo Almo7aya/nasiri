@@ -1,26 +1,104 @@
+// Portfolio content. Edit here, then run "node build.js" to regenerate the project pages and home-page cards.
+//
+// contact: full https links (WhatsApp as https://wa.me/<number>); empty strings are hidden.
+// showreel: a YouTube link; when set, the "Watch Showreel" button appears in the hero.
+// projects: shown in this order. Each project has:
+//   slug      lowercase-words-with-hyphens; becomes projects/<slug>.html
+//   title, brand, company, role, year
+//   category  commercials | music | brand | field
+//   video     YouTube or Facebook link
+//   image     optional still, relative to the site root (e.g. "assets/stills/nass-video.jpg") or an https URL;
+//             needed for videos that are not on YouTube
+//   story     optional write-up shown on the project page; line breaks are kept
+//   ar        the Arabic title, brand, company, role and story
 window.PORTFOLIO = {
   "showreel": "",
   "contact": {
+    "whatsapp": "https://wa.me/967774600592",
     "email": "",
     "instagram": "https://www.instagram.com/ahmed.alnasiri/",
-    "linkedin": "",
-    "whatsapp": ""
+    "facebook": "https://www.facebook.com/ahmed.alnasiri.384146",
+    "linkedin": ""
   },
   "projects": [
     {
-      "slug": "hello-eid",
-      "title": "Hello, Eid!",
-      "brand": "Yemen Mobile",
-      "company": "Meem Graphics",
+      "slug": "hiya-wa-hiya",
+      "title": "Hiya wa Hiya",
+      "brand": "Flousak Wallet",
+      "company": "",
       "role": "Production Manager",
-      "year": "2023",
+      "year": "2026",
       "category": "commercials",
-      "video": "https://youtu.be/8jNc3Mw6pdY",
+      "video": "https://youtu.be/lMW9XSe0LfU",
       "ar": {
-        "title": "ألو ألو يا عيد",
-        "brand": "يمن موبايل",
-        "company": "ميم جيرافيكس",
+        "title": "هي وهي",
+        "brand": "محفظة فلوسك",
+        "company": "",
         "role": "مدير إنتاج"
+      }
+    },
+    {
+      "slug": "eid-and-eidiya",
+      "title": "Eid & Eidiya",
+      "brand": "Al Nasr Solar",
+      "company": "Kaf Media",
+      "role": "Production Manager",
+      "year": "2026",
+      "category": "commercials",
+      "video": "https://youtu.be/FbJQlKXFDU0",
+      "ar": {
+        "title": "عيد وعيديه",
+        "brand": "النصر سولار لحلول الطاقة",
+        "company": "كاف ميديا",
+        "role": "مدير إنتاج"
+      }
+    },
+    {
+      "slug": "habbeit-nass",
+      "title": "Habbeit Nass",
+      "brand": "",
+      "company": "",
+      "role": "Visual Producer",
+      "year": "2026",
+      "category": "music",
+      "video": "https://youtu.be/BherImp9iNs",
+      "ar": {
+        "title": "حبيت ناس",
+        "brand": "",
+        "company": "",
+        "role": "منتج بصري"
+      }
+    },
+    {
+      "slug": "kamaria-ghee",
+      "title": "Kamaria Ghee",
+      "brand": "Kamaria",
+      "company": "Shibrain",
+      "role": "Production Manager",
+      "year": "2025",
+      "category": "commercials",
+      "video": "https://youtu.be/VchkmIm5Q2Y",
+      "ar": {
+        "title": "سمن القمرية",
+        "brand": "القمرية Kamaria",
+        "company": "شبرين",
+        "role": "مدير إنتاج"
+      }
+    },
+    {
+      "slug": "albakary-milk",
+      "title": "Albakary Milk: From Dawn to Dusk",
+      "brand": "Albakary Brand",
+      "company": "Dot Notion",
+      "role": "Assistant Director",
+      "year": "2025",
+      "category": "commercials",
+      "video": "https://youtu.be/6VSgU-qgGBk",
+      "ar": {
+        "title": "من الصبح للمغيب حليب بقري افضل رفيق",
+        "brand": "Albakary Brand",
+        "company": "Dot Notion",
+        "role": "مساعد مخرج"
       }
     },
     {
@@ -72,19 +150,51 @@ window.PORTFOLIO = {
       }
     },
     {
-      "slug": "above-circumstances",
-      "title": "Rise Above the Odds",
-      "brand": "Tadhamon Bank",
-      "company": "Lamasat Advertising",
+      "slug": "sabafon-4g",
+      "title": "Life Moves Faster with Sabafon 4G",
+      "brand": "Sabafon",
+      "company": "Pure Media",
       "role": "Line Producer",
-      "year": "2022",
+      "year": "2024",
       "category": "commercials",
-      "video": "https://youtu.be/qmbpxzKOMKg",
+      "video": "https://youtu.be/4IkUZ4CufLQ",
       "ar": {
-        "title": "انت فوق الظروف",
-        "brand": "بنك التضامن",
-        "company": "Lamasat Advertising",
+        "title": "عيش سريع وانسى التقطيع... مع فورجي من سبأفون",
+        "brand": "سبأفون",
+        "company": "Pure Media",
         "role": "منتج تنفيذي ميداني"
+      }
+    },
+    {
+      "slug": "lega-soap",
+      "title": "LEGA Soap: Cleanliness and Savings",
+      "brand": "LEGA",
+      "company": "Dot Notion",
+      "role": "Line Producer",
+      "year": "2024",
+      "category": "commercials",
+      "video": "https://youtu.be/wvDQP94o2QY",
+      "ar": {
+        "title": "صابون LEGA ملك النظافة والتوفير",
+        "brand": "ليجا - LEGA",
+        "company": "Dot Notion",
+        "role": "منتج تنفيذي ميداني"
+      }
+    },
+    {
+      "slug": "hello-eid",
+      "title": "Hello, Eid!",
+      "brand": "Yemen Mobile",
+      "company": "Meem Graphics",
+      "role": "Production Manager",
+      "year": "2023",
+      "category": "commercials",
+      "video": "https://youtu.be/8jNc3Mw6pdY",
+      "ar": {
+        "title": "ألو ألو يا عيد",
+        "brand": "يمن موبايل",
+        "company": "ميم جيرافيكس",
+        "role": "مدير إنتاج"
       }
     },
     {
@@ -120,22 +230,6 @@ window.PORTFOLIO = {
       }
     },
     {
-      "slug": "sabafon-4g",
-      "title": "Life Moves Faster with Sabafon 4G",
-      "brand": "Sabafon",
-      "company": "Pure Media",
-      "role": "Line Producer",
-      "year": "2024",
-      "category": "commercials",
-      "video": "https://youtu.be/4IkUZ4CufLQ",
-      "ar": {
-        "title": "عيش سريع وانسى التقطيع... مع فورجي من سبأفون",
-        "brand": "سبأفون",
-        "company": "Pure Media",
-        "role": "منتج تنفيذي ميداني"
-      }
-    },
-    {
       "slug": "wahed-plans",
       "title": "Wahed Plans Campaign",
       "brand": "Sabafon",
@@ -152,115 +246,19 @@ window.PORTFOLIO = {
       }
     },
     {
-      "slug": "kamaria-ghee",
-      "title": "Kamaria Ghee",
-      "brand": "Kamaria",
-      "company": "Shibrain",
-      "role": "Production Manager",
-      "year": "2025",
-      "category": "commercials",
-      "video": "https://youtu.be/VchkmIm5Q2Y",
-      "ar": {
-        "title": "سمن القمرية",
-        "brand": "القمرية Kamaria",
-        "company": "شبرين",
-        "role": "مدير إنتاج"
-      }
-    },
-    {
-      "slug": "albakary-milk",
-      "title": "Albakary Milk: From Dawn to Dusk",
-      "brand": "Albakary Brand",
-      "company": "Dot Notion",
-      "role": "Assistant Director",
-      "year": "2025",
-      "category": "commercials",
-      "video": "https://youtu.be/6VSgU-qgGBk",
-      "ar": {
-        "title": "من الصبح للمغيب حليب بقري افضل رفيق",
-        "brand": "Albakary Brand",
-        "company": "Dot Notion",
-        "role": "مساعد مخرج"
-      }
-    },
-    {
-      "slug": "lega-soap",
-      "title": "LEGA Soap: Cleanliness and Savings",
-      "brand": "LEGA",
-      "company": "Dot Notion",
+      "slug": "above-circumstances",
+      "title": "Rise Above the Odds",
+      "brand": "Tadhamon Bank",
+      "company": "Lamasat Advertising",
       "role": "Line Producer",
-      "year": "2024",
+      "year": "2022",
       "category": "commercials",
-      "video": "https://youtu.be/wvDQP94o2QY",
+      "video": "https://youtu.be/qmbpxzKOMKg",
       "ar": {
-        "title": "صابون LEGA ملك النظافة والتوفير",
-        "brand": "ليجا - LEGA",
-        "company": "Dot Notion",
+        "title": "انت فوق الظروف",
+        "brand": "بنك التضامن",
+        "company": "Lamasat Advertising",
         "role": "منتج تنفيذي ميداني"
-      }
-    },
-    {
-      "slug": "nass-video",
-      "title": "Nass Video",
-      "brand": "Nass",
-      "company": "Al Bakt",
-      "role": "Assistant Director",
-      "year": "2024",
-      "category": "commercials",
-      "video": "https://www.facebook.com/nassye.co/videos/531473596723681/",
-      "ar": {
-        "title": "فيديو ناس",
-        "brand": "ناس",
-        "company": "الباكت",
-        "role": "مساعد مخرج"
-      }
-    },
-    {
-      "slug": "hiya-wa-hiya",
-      "title": "Hiya wa Hiya",
-      "brand": "Flousak Wallet",
-      "company": "",
-      "role": "Production Manager",
-      "year": "2026",
-      "category": "commercials",
-      "video": "https://youtu.be/lMW9XSe0LfU",
-      "ar": {
-        "title": "هي وهي",
-        "brand": "محفظة فلوسك",
-        "company": "",
-        "role": "مدير إنتاج"
-      }
-    },
-    {
-      "slug": "eid-and-eidiya",
-      "title": "Eid & Eidiya",
-      "brand": "Al Nasr Solar",
-      "company": "Kaf Media",
-      "role": "Production Manager",
-      "year": "2026",
-      "category": "commercials",
-      "video": "https://youtu.be/FbJQlKXFDU0",
-      "ar": {
-        "title": "عيد وعيديه",
-        "brand": "النصر سولار لحلول الطاقة",
-        "company": "كاف ميديا",
-        "role": "مدير إنتاج"
-      }
-    },
-    {
-      "slug": "habbeit-nass",
-      "title": "Habbeit Nass",
-      "brand": "",
-      "company": "",
-      "role": "Visual Producer",
-      "year": "2026",
-      "category": "music",
-      "video": "https://youtu.be/BherImp9iNs",
-      "ar": {
-        "title": "حبيت ناس",
-        "brand": "",
-        "company": "",
-        "role": "منتج بصري"
       }
     },
     {
@@ -293,6 +291,22 @@ window.PORTFOLIO = {
         "brand": "الجعدي للتجارة",
         "company": "روائع ميديا",
         "role": "منتج"
+      }
+    },
+    {
+      "slug": "nass-video",
+      "title": "Nass Video",
+      "brand": "Nass",
+      "company": "Al Bakt",
+      "role": "Assistant Director",
+      "year": "2024",
+      "category": "commercials",
+      "video": "https://www.facebook.com/nassye.co/videos/531473596723681/",
+      "ar": {
+        "title": "فيديو ناس",
+        "brand": "ناس",
+        "company": "الباكت",
+        "role": "مساعد مخرج"
       }
     }
   ]

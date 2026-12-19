@@ -1,4 +1,12 @@
-/* Self-hosted IBM Plex Sans Arabic; SIL OFL notice in assets/fonts. */
+/* Self-hosted Inter (Latin subset, variable weight) and IBM Plex Sans Arabic; SIL OFL notices in assets/fonts. */
+@font-face {
+  font-family: "Inter";
+  src: url("./assets/fonts/Inter-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 @font-face {
   font-family: "IBM Plex Sans Arabic";
   src: url("./assets/fonts/IBMPlexSansArabic-Regular.woff2") format("woff2");
@@ -88,6 +96,11 @@ html[dir="rtl"] .detail-story ul{padding-inline-start:1.35rem;padding-inline-end
 .detail-media img {
   background: var(--panel);
 }
+/* Kicker text sits in one span so narrow screens wrap it as balanced text,
+   instead of flex-wrapping "/ YEMEN" onto a line of its own. */
+.kicker.rule { flex-wrap: nowrap; align-items: flex-start; }
+.kicker.rule::before { flex: none; margin-top: .8em; }
+.kicker.rule > span { text-wrap: balance; }
 /* No write-up yet: drop the empty story column and lay the credits out in a row. */
 .detail-story:empty { display: none; }
 .detail-content:has(> .detail-story:empty) { grid-template-columns: 1fr; }

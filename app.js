@@ -12,7 +12,9 @@ function ytId(raw){
   const id=host==='youtu.be'?parts[0]:normal?(u.pathname==='/watch'?u.searchParams.get('v'):['shorts','embed','live'].includes(parts[0])?parts[1]:''):'';
   return /^[A-Za-z0-9_-]{11}$/.test(id||'')?id:'';}catch{return '';}
 }
-function imageUrl(raw){if(typeof raw!=='string'||!raw)return '';try{const u=new URL(raw,document.baseURI);return (u.protocol==='https:'||u.origin===location.origin||u.protocol==='file:'&&location.protocol==='file:')&&!u.username&&!u.password?u.href:'';}catch{return '';}}
+// Image paths in portfolio.js are relative to the site root, where portfolio.js lives, not to the current page.
+const siteRoot=document.querySelector('script[src$="portfolio.js"]')?.src||document.baseURI;
+function imageUrl(raw){if(typeof raw!=='string'||!raw)return '';try{const u=new URL(raw,siteRoot);return (u.protocol==='https:'||u.origin===location.origin||u.protocol==='file:'&&location.protocol==='file:')&&!u.username&&!u.password?u.href:'';}catch{return '';}}
 function anchor(label,url,external=false){const a=node('a',external?'text-link':'',label);a.href=url;if(external){a.target='_blank';a.rel='noopener noreferrer';}return a;}
 function player(id,title){
   const out=node('div','player-wrap'), frame=node('iframe','video-frame');
@@ -66,9 +68,9 @@ if(el('categories')){
     b.addEventListener('click',()=>{place.replaceChildren(player(showreel,tr('Ahmed Alnasiri showreel','مختارات أعمال أحمد النصيري')));dialog.showModal();});
     dialog.addEventListener('close',()=>{place.replaceChildren();b.focus();});
   }
-  const ls=el('contact-list'), c=data.contact||{}, patterns={instagram:['instagram.com','www.instagram.com'],linkedin:['linkedin.com','www.linkedin.com'],whatsapp:['wa.me','api.whatsapp.com']};let any=false;
+  const ls=el('contact-list'), c=data.contact||{}, patterns={instagram:['instagram.com','www.instagram.com'],facebook:['facebook.com','www.facebook.com','m.facebook.com'],linkedin:['linkedin.com','www.linkedin.com'],whatsapp:['wa.me','api.whatsapp.com']};let any=false;
   ls.replaceChildren();
-  for(const [key,label] of Object.entries((ar?{email:'البريد الإلكتروني',instagram:'إنستغرام',linkedin:'لينكدإن',whatsapp:'واتساب'}:{email:'Email',instagram:'Instagram',linkedin:'LinkedIn',whatsapp:'WhatsApp'}))){
+  for(const [key,label] of Object.entries((ar?{whatsapp:'واتساب',email:'البريد الإلكتروني',instagram:'إنستغرام',facebook:'فيسبوك',linkedin:'لينكدإن'}:{whatsapp:'WhatsApp',email:'Email',instagram:'Instagram',facebook:'Facebook',linkedin:'LinkedIn'}))){
     let url='';
     if(key==='email'){if(typeof c.email==='string'&&/^[^\s@?#]+@[^\s@?#]+\.[^\s@?#]+$/.test(c.email))url='mailto:'+c.email;}
     else{try{const u=new URL(c[key]);if(u.protocol==='https:'&&!u.username&&!u.password&&!u.port&&patterns[key].includes(u.hostname))url=u.href;}catch{}}
