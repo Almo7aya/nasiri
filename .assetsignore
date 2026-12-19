@@ -4,8 +4,6 @@
 .gitignore
 .wrangler
 .assetsignore
-.nojekyll
-CNAME
 README.md
 build.js
 wrangler.jsonc

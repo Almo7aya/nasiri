@@ -1,8 +1,14 @@
 // Cloudflare deploy config: this folder is served as a static site (a Worker with static assets, no code).
 // Cloudflare builds and deploys every push to master. Pages are served without ".html" (projects/<slug>),
 // and the ".html" form redirects there.
+// www.nasiri.online is redirected to nasiri.online by a Redirect Rule on the zone, and http to https by the
+// zone's "Always Use HTTPS" setting; both are set in the Cloudflare dashboard, not here.
 {
   "name": "nasiri",
   "compatibility_date": "2026-06-01",
-  "assets": { "directory": "." }
+  "assets": { "directory": "." },
+  "routes": [
+    { "pattern": "nasiri.online", "custom_domain": true },
+    { "pattern": "www.nasiri.online", "custom_domain": true }
+  ]
 }
